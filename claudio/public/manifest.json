@@ -1,0 +1,23 @@
+{
+  "name": "Claudio — Personal AI Radio DJ",
+  "short_name": "Claudio",
+  "description": "Your personal AI radio DJ that understands your music taste",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0a0f",
+  "theme_color": "#6c5ce7",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "categories": ["music", "entertainment", "productivity"]
+}

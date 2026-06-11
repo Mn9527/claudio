@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head><meta charset="UTF-8"><title>Voice Test</title></head>
+<body>
+<h2>🔊 Claudio 语音测试</h2>
+<button id="btn" style="font-size:24px;padding:16px 32px">点我说话</button>
+<pre id="log" style="margin-top:20px;background:#111;color:#0f0;padding:16px;font-family:monospace"></pre>
+
+<audio id="ap" controls style="display:none;margin-top:16px;width:300px"></audio>
+<p>Test URL: <input id="url" value="http://localhost:31337/api/song/url?id=186016" style="width:400px">
+<button id="fetchBtn">Fetch song URL</button></p>
+
+<script>
+const log = (s) => { document.getElementById('log').textContent += s + '\n'; console.log(s); };
+
+log('ready, speechSynthesis=' + !!window.speechSynthesis);
+if (window.speechSynthesis) {
+  log('voices=' + speechSynthesis.getVoices().length);
+  speechSynthesis.onvoiceschanged = () => log('voices changed: ' + speechSynthesis.getVoices().length);
+}
+
+document.getElementById('btn').onclick = () => {
+  log('--- CLICK ---');
+  const s = window.speechSynthesis;
+  if (!s) { log('NO speechSynthesis!'); return; }
+
+  // Prime
+  const p = new SpeechSynthesisUtterance('');
+  p.volume = 0;
+  p.lang = 'zh-CN';
+  s.speak(p);
+
+  // Wait 1s then speak
+  setTimeout(() => {
+    s.cancel();
+    const u = new SpeechSynthesisUtterance('你好，我是Claudio。如果你听到这段话，说明语音功能正常。试试发一条消息给DJ吧！');
+    u.lang = 'zh-CN';
+    u.volume = 1;
+    const voices = s.getVoices();
+    const zh = voices.find(v => v.lang.startsWith('zh-CN')) || voices.find(v => v.lang.startsWith('zh'));
+    if (zh) u.voice = zh;
+    log('speaking, voice=' + (u.voice?.name||'default'));
+    s.speak(u);
+    log('pending=' + s.pending + ' speaking=' + s.speaking);
+  }, 500);
+};
+
+document.getElementById('fetchBtn').onclick = async () => {
+  const url = document.getElementById('url').value;
+  log('fetching ' + url);
+  try {
+    const r = await fetch(url);
+    const j = await r.json();
+    log(JSON.stringify(j, null, 2));
+    if (j.url) {
+      const a = document.getElementById('ap');
+      a.src = j.url;
+      a.style.display = 'block';
+    }
+  } catch(e) { log('ERROR: ' + e.message); }
+};
+</script>
+</body>
+</html>

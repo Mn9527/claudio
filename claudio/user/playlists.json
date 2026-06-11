@@ -1,0 +1,42 @@
+{
+  "favorites": {
+    "name": "❤️ 我的最爱",
+    "description": "百听不厌的经典",
+    "tracks": [
+      {"id": 186016, "title": "晴天", "artist": "周杰伦", "tags": ["mandopop", "classic"]},
+      {"id": 108242, "title": "七里香", "artist": "周杰伦", "tags": ["mandopop", "summer"]},
+      {"id": 25648014, "title": "Shape of You", "artist": "Ed Sheeran", "tags": ["pop", "upbeat"]},
+      {"id": 553755659, "title": "Blinding Lights", "artist": "The Weeknd", "tags": ["synthwave", "night"]}
+    ]
+  },
+  "coding": {
+    "name": "💻 写代码专用",
+    "description": "无歌词背景音乐，专注必备",
+    "tags": ["instrumental", "no-lyrics", "focus"],
+    "tracks": []
+  },
+  "commute": {
+    "name": "🚗 通勤能量",
+    "description": "开车时提神醒脑的节奏",
+    "tags": ["upbeat", "electronic", "bpm-high"],
+    "tracks": []
+  },
+  "late-night": {
+    "name": "🌙 深夜电台",
+    "description": "睡前放松的温柔音乐",
+    "tags": ["chill", "jazz", "acoustic"],
+    "tracks": []
+  },
+  "rainy-day": {
+    "name": "☔ 雨天絮语",
+    "description": "适合下雨天的音乐",
+    "tags": ["cozy", "jazz", "folk", "lo-fi"],
+    "tracks": []
+  },
+  "party": {
+    "name": "🎉 派对时间",
+    "description": "聚会时需要的气氛音乐",
+    "tags": ["dance", "pop", "hip-hop"],
+    "tracks": []
+  }
+}

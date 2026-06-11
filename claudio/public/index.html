@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0a0f">
+  <meta name="description" content="Claudio — 你的个人 AI 电台 DJ">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Claudio">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎵</text></svg>">
+  <link rel="stylesheet" href="/css/style.css">
+  <title>Claudio — AI Radio DJ</title>
+</head>
+<body>
+
+<div class="app-shell">
+  <!-- Header -->
+  <header class="app-header">
+    <div class="logo">
+      <span class="dot"></span>
+      Claudio
+    </div>
+    <div class="header-actions">
+      <button id="btn-player" class="active">播放</button>
+      <button id="btn-profile">我的</button>
+      <button id="btn-settings">设置</button>
+    </div>
+  </header>
+
+  <!-- Main content -->
+  <main class="app-main">
+
+    <!-- ── Player View ── -->
+    <div id="view-player" class="view active">
+
+      <!-- Segment timeline -->
+      <div id="segment-timeline" class="segment-timeline"></div>
+
+      <!-- Now playing card -->
+      <div class="now-playing-card">
+        <div id="cover-art" class="cover-art">🎵</div>
+        <div id="track-title" class="track-title">Claudio 电台</div>
+        <div id="track-artist" class="track-artist">等待节目开始...</div>
+        <div id="track-why" class="track-why" style="display:none"></div>
+      </div>
+
+      <!-- Audio controls -->
+      <div id="audio-controls" style="display:none; text-align:center; margin-bottom:16px">
+        <button id="btn-play-pause" style="
+          width:48px;height:48px;border-radius:50%;background:var(--accent);color:white;
+          border:none;font-size:20px;cursor:pointer;margin:0 8px">▶</button>
+        <input type="range" id="volume-slider" min="0" max="100" value="70"
+          style="width:100px;vertical-align:middle"
+          oninput="document.getElementById('audio-player')&&(document.getElementById('audio-player').volume=this.value/100)">
+      </div>
+
+      <!-- DJ message -->
+      <div id="dj-message" class="dj-message" style="display:none">
+        <div class="dj-label">Claudio 说</div>
+        <div id="dj-text" class="dj-text"></div>
+      </div>
+
+      <!-- Playlist preview -->
+      <div id="playlist-preview" class="playlist-preview"></div>
+
+      <!-- Loading -->
+      <div id="loading" class="loading" style="display:none">
+        <div class="spinner"></div>
+        <span>Claudio 正在思考...</span>
+      </div>
+
+      <!-- Empty state -->
+      <div id="empty-state" class="empty-state">
+        <div class="icon">🎙️</div>
+        <p>
+          跟我说句话吧~<br>
+          "来首歌" / "今天天气怎么样"<br>
+          "早上适合听什么" / "推荐几首"
+        </p>
+      </div>
+    </div>
+
+    <!-- ── Profile View ── -->
+    <div id="view-profile" class="view">
+      <div class="profile-section">
+        <h3>📊 我的电台</h3>
+        <div id="profile-stats"></div>
+      </div>
+    </div>
+
+    <!-- ── Settings View ── -->
+    <div id="view-settings" class="view">
+      <div id="settings-form"></div>
+    </div>
+
+  </main>
+
+  <!-- Chat input -->
+  <div class="chat-bar">
+    <input type="text" id="chat-input"
+      placeholder="跟 Claudio 说点什么... (Enter 发送)"
+      autocomplete="off"
+      onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();window._claudioSend&&window._claudioSend()}">
+    <button id="chat-send" title="发送" onclick="window._claudioSend&&window._claudioSend()">▶</button>
+  </div>
+
+  <!-- Status bar -->
+  <div class="status-bar">
+    <span id="indicator" class="indicator offline"></span>
+    <span id="status-text">连接中...</span>
+    <button id="btn-toggle-voice" title="语音开关"
+      style="background:none;border:none;cursor:pointer;font-size:14px;padding:0 4px">🔊</button>
+    <span id="status-time" class="time">--:--</span>
+  </div>
+</div>
+
+<!-- Hidden audio element -->
+<audio id="audio-player" preload="none"></audio>
+
+<script src="/js/app.js?v=7"></script>
+</body>
+</html>

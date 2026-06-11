@@ -1,0 +1,30 @@
+# API keys & secrets
+.env
+
+# Build output
+target/
+*.jar
+
+# Database
+*.db
+*.db-shm
+*.db-wal
+
+# TTS cache
+cache/
+
+# Logs
+*.log
+server-*.log
+
+# IDE
+.idea/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Debug files
+ncm_debug.json
+ncm_test.json
