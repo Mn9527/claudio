@@ -51,7 +51,8 @@
       "PowerShell($body = '{\"message\":\"你好，简单介绍一下你自己\"}'; try { $resp = Invoke-RestMethod -Uri \"http://localhost:31337/api/chat\" -Method POST -Body $body -ContentType \"application/json\" -TimeoutSec 60; Write-Host \"DJ: $\\($resp.say.Substring\\(0, [Math]::Min\\($resp.say.Length, 80\\)\\)\\)...\"; if \\($resp.audio\\) { Write-Host \"audio: YES \\($\\($resp.audio.Length\\) chars base64\\)\" } else { Write-Host \"audio: NO\" } } catch { Write-Host \"Error: $\\($_.Exception.Message\\)\" })",
       "PowerShell(Write-Host \"=== Weather ===\"; try { $w = Invoke-RestMethod -Uri \"http://localhost:31337/api/weather\" -TimeoutSec 10; Write-Host $w } catch { Write-Host \"Error: $\\($_.Exception.Message\\)\" })",
       "PowerShell($body = '{\"message\":\"你好\"}'; try { $resp = Invoke-RestMethod -Uri \"http://localhost:31337/api/chat\" -Method POST -Body $body -ContentType \"application/json\" -TimeoutSec 60; if \\($resp.audio\\) { Write-Host \"TTS: OK \\($\\($resp.audio.Length\\) chars\\)\" } else { Write-Host \"TTS: NO AUDIO\" } } catch { Write-Host \"Error: $\\($_.Exception.Message\\)\" })",
-      "PowerShell($body = '{\"message\":\"你好\"}'; try { $resp = Invoke-RestMethod -Uri \"http://localhost:31337/api/chat\" -Method POST -Body $body -ContentType \"application/json\" -TimeoutSec 60; if \\($resp.audio\\) { Write-Host \"TTS: OK — $\\($resp.audio.Length\\) chars base64\" } else { Write-Host \"TTS: NO AUDIO\" } } catch { Write-Host \"Error: $\\($_.Exception.Message\\)\" })"
+      "PowerShell($body = '{\"message\":\"你好\"}'; try { $resp = Invoke-RestMethod -Uri \"http://localhost:31337/api/chat\" -Method POST -Body $body -ContentType \"application/json\" -TimeoutSec 60; if \\($resp.audio\\) { Write-Host \"TTS: OK — $\\($resp.audio.Length\\) chars base64\" } else { Write-Host \"TTS: NO AUDIO\" } } catch { Write-Host \"Error: $\\($_.Exception.Message\\)\" })",
+      "PowerShell(Move-Item *)"
     ]
   }
 }
