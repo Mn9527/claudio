@@ -4,6 +4,8 @@
 **Claudio** is a self-hosted, AI-powered radio DJ that lives on your computer. It understands your music taste, adapts to your daily rhythms, checks the weather, and talks to you like a real radio host — all through a beautiful PWA interface.
 
 > "早上好，现在是七点半，外面 18°C 飘着小雨。来首 Chet Baker 配你的咖啡吧 ☕"
+<img width="1431" height="957" alt="屏幕截图 2026-06-11 172034" src="https://github.com/user-attachments/assets/682b610c-297d-47c3-a488-5de5fd092387" />
+<img width="866" height="976" alt="屏幕截图 2026-06-11 172046" src="https://github.com/user-attachments/assets/af8ab39d-11c2-4e36-9069-fafde34f1bdb" />
 
 ---
 
